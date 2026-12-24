@@ -106,7 +106,7 @@ class Period extends BaseEntity implements BelongsToCampInterface {
         uriTemplate: ScheduleEntry::PERIOD_SUBRESOURCE_URI_TEMPLATE
     )]
     #[Groups(['read'])]
-    #[ORM\OneToMany(targetEntity: ScheduleEntry::class, mappedBy: 'period')]
+    #[ORM\OneToMany(targetEntity: ScheduleEntry::class, mappedBy: 'period', cascade: ['remove'])]
     #[ORM\OrderBy(['startOffset' => \SortDirection::Ascending, 'left' => \SortDirection::Ascending, 'endOffset' => \SortDirection::Descending, 'createTime' => \SortDirection::Ascending])]
     public Collection $scheduleEntries;
 
@@ -114,7 +114,7 @@ class Period extends BaseEntity implements BelongsToCampInterface {
      * Material items that are assigned directly to the period, as opposed to individual
      * activities.
      */
-    #[ORM\OneToMany(targetEntity: MaterialItem::class, mappedBy: 'period')]
+    #[ORM\OneToMany(targetEntity: MaterialItem::class, mappedBy: 'period', cascade: ['remove'])]
     #[ORM\OrderBy(['article' => \SortDirection::Ascending, 'createTime' => \SortDirection::Ascending])]
     public Collection $materialItems;
 
