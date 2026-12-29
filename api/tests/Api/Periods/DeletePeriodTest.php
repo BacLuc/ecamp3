@@ -2,7 +2,9 @@
 
 namespace App\Tests\Api\Periods;
 
+use App\Entity\MaterialItem;
 use App\Entity\Period;
+use App\Entity\ScheduleEntry;
 use App\Tests\Api\ECampApiTestCase;
 
 /**
@@ -79,6 +81,8 @@ class DeletePeriodTest extends ECampApiTestCase {
         $cacheManager = $this->mockCacheManager();
 
         $period = static::getFixture('period1');
+        $scheduleEntries = $this->getEntityManager()->getRepository(ScheduleEntry::class)->findBy(['period' => $period]);
+        $materialItems = $this->getEntityManager()->getRepository(MaterialItem::class)->findBy(['period' => $period]);
         $client->request('DELETE', '/periods/'.$period->getId());
 
         $this->assertResponseStatusCodeSame(204);
@@ -90,16 +94,22 @@ class DeletePeriodTest extends ECampApiTestCase {
         $day3 = static::getFixture('day3period1');
         $dayResponsible1 = static::getFixture('dayResponsible1');
         $dayResponsible2 = static::getFixture('dayResponsible1day2period1');
-        self::assertEqualsCanonicalizing([
+        $expectedTags = [
             '/periods',
             '/days',
             '/day_responsibles',
+            '/material_items',
+            '/schedule_entries',
             '/periods/'.$period->getId().'/days',
+            '/periods/'.$period->getId().'/schedule_entries',
             '/days/'.$day1->getId().'/day_responsibles',
             '/days/'.$day2->getId().'/day_responsibles',
             $period->getId(),
             $period->getId().'#days',
+            $period->getId().'#materialItems',
+            $period->getId().'#scheduleEntries',
             $camp->getId().'#periods',
+            $camp->getId().'#materialItems',
             $camp->getId().'^dayNumbers',
             $campCollaboration->getId().'#dayResponsibles',
             $day1->getId(),
@@ -109,7 +119,17 @@ class DeletePeriodTest extends ECampApiTestCase {
             $day3->getId(),
             $dayResponsible1->getId(),
             $dayResponsible2->getId(),
-        ], $cacheManager->getInvalidatedTags());
+        ];
+        foreach ($scheduleEntries as $scheduleEntry) {
+            $expectedTags[] = $scheduleEntry->getId();
+            $expectedTags[] = $scheduleEntry->activity->getId().'#scheduleEntries';
+        }
+        foreach ($materialItems as $materialItem) {
+            $expectedTags[] = $materialItem->getId();
+            $expectedTags[] = $materialItem->materialList->getId().'#materialItems';
+        }
+
+        self::assertEqualsCanonicalizing(array_values(array_unique($expectedTags)), $cacheManager->getInvalidatedTags());
     }
 
     public function testDeletePeriodFromCampPrototypeIsDeniedForUnrelatedUser() {
