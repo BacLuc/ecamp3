@@ -2,6 +2,7 @@ import { expect, Locator, Page } from '@playwright/test'
 import { boxedStep } from '@/utils/decorators/boxedStep'
 import { CampListPage } from '@/utils/fixtures/pageObjects/campListPage'
 import { bipiUser } from '@/utils/constants'
+import { RegisterPage } from '@/utils/fixtures/pageObjects/registerPage'
 
 export const loginPageFixture = {
   loginPage: async (
@@ -26,7 +27,8 @@ export class LoginPage {
     private readonly _passwordField = _page
       .locator('form')
       .locator('input[name="password"]'),
-    private readonly _loginButton = _page.locator('form').locator('button[type="submit"]')
+    private readonly _loginButton = _page.locator('form').locator('button[type="submit"]'),
+    private readonly _registerElement = _page.locator('a:has-text("Register now")')
   ) {}
 
   @boxedStep
@@ -54,6 +56,14 @@ export class LoginPage {
     const campListPage = new CampListPage(this._page)
     await campListPage.loaded()
     return campListPage
+  }
+
+  @boxedStep
+  async goToRegister(){
+    await this._registerElement.click()
+    const registerPage = new RegisterPage(this._page)
+    await registerPage.loaded()
+    return registerPage
   }
 
   get locator(): Locator {

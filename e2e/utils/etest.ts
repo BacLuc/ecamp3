@@ -12,6 +12,10 @@ import {
   profilePageFixture,
   ProfilePageFixtureType,
 } from '@/utils/fixtures/pageObjects/profilePage'
+import {
+  registerPageFixture,
+  RegisterPageFixtureType,
+} from '@/utils/fixtures/pageObjects/registerPage'
 import { campFixture, CampFixtureType } from '@/utils/fixtures/domainObjects/camp'
 import {
   clipboardStubFixture,
@@ -23,6 +27,7 @@ const fixtureObject = {
   ...loginPageFixture,
   ...camplistPageFixture,
   ...profilePageFixture,
+  ...registerPageFixture,
   ...campFixture,
   ...clipboardStubFixture,
 }
@@ -31,6 +36,7 @@ export const test = base.extend<
   LoginPageFixtureType &
     CampListPageFixtureType &
     ProfilePageFixtureType &
+    RegisterPageFixtureType &
     RunIdFixtureType &
     CampFixtureType &
     ClipboardStubFixtureType
