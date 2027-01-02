@@ -21,6 +21,10 @@ import {
   clipboardStubFixture,
   ClipboardStubFixtureType,
 } from '@/utils/fixtures/clipboardStub'
+import {
+  switchToMobileFixture,
+  SwitchToMobileFixtureType,
+} from '@/utils/fixtures/switchToMobileView'
 
 const fixtureObject = {
   ...runIdFixture,
@@ -30,6 +34,7 @@ const fixtureObject = {
   ...registerPageFixture,
   ...campFixture,
   ...clipboardStubFixture,
+  ...switchToMobileFixture,
 }
 
 export const test = base.extend<
@@ -39,5 +44,6 @@ export const test = base.extend<
     RegisterPageFixtureType &
     RunIdFixtureType &
     CampFixtureType &
-    ClipboardStubFixtureType
+    ClipboardStubFixtureType &
+    SwitchToMobileFixtureType
 >(fixtureObject)
