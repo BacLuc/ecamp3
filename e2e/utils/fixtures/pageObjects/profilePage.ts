@@ -17,7 +17,7 @@ export type ProfilePageFixtureType = {
 export class ProfilePage {
   constructor(
     private readonly _page: Page,
-    private readonly _content = _page.locator('.ec-content-card__content'),
+    private readonly _content = _page.locator('.ec-content-card__content .v-col').first(),
     private readonly _skeletonLoaders = _content.locator('.v-skeleton-loader')
   ) {}
 
